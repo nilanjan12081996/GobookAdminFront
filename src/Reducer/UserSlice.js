@@ -2,24 +2,22 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api from "../store/Api";
 
 export const getUsers = createAsyncThunk(
-    'getUsers',
+    'users/getUsers',
     async (_, { rejectWithValue }) => {
         try {
-            const response = await api.get('/user/list');
+            const response = await api.get(`api/user/list?limit=${10}&page=${1}`);
             if (response?.data?.status_code === 200) {
+                console.log('user list res', response)
                 return response.data;
             } else {
-                if (response?.data?.errors) {
-                    return rejectWithValue(response.data.errors);
-                } else {
-                    return rejectWithValue('Something went wrong.');
-                }
+                return rejectWithValue(response?.data?.errors || 'Something went wrong.');
             }
         } catch (err) {
-            return rejectWithValue(err);
+            return rejectWithValue(err.message || 'Server error');
         }
     }
-)
+);
+
 export const userActiveDeactive = createAsyncThunk(
     'userActiveDeactive',
     async (user_input, { rejectWithValue }) => {
@@ -56,12 +54,13 @@ const UserSlice = createSlice(
                 })
                 .addCase(getUsers.fulfilled, (state, { payload }) => {
                     state.loading = false
-                    state.userData = payload
+                    state.userData = payload.data
                     state.error = false
+                    console.log('payload is', payload)
                 })
                 .addCase(getUsers.rejected, (state, { payload }) => {
                     state.loading = false
-                    state.error = payload
+                    state.error = payload.data
                 })
         }
     }

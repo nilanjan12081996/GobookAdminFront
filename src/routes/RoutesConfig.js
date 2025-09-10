@@ -35,6 +35,8 @@ import AnswerManagement from '../pages/AnswerManagement/AnswerManagement.jsx';
 import ManageBlogs from '../pages/Blogs/ManageBlogs.jsx';
 import ManageEquilizer from '../pages/Equilizer/ManageEquilizer.jsx';
 
+import ManageUsers from '../pages/ManageUsers/ManageUsers.jsx';
+
 
 const allRoutes = [
   {
@@ -313,6 +315,17 @@ const allRoutes = [
       {
         index: true,
         element: <PaymentMethodList />,
+      },
+    ],
+  },
+
+  {
+    path: '/manage-users',
+    element: <InsideLayout />,
+    children: [
+      {
+        index: true,
+        element: <ManageUsers />,
       },
     ],
   },

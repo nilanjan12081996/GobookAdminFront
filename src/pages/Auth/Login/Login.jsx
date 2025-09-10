@@ -41,11 +41,11 @@ const Login = () => {
   } = useForm();
 
   useEffect(() => {
-    const savedUsername = Cookies.get("username");
+    const savedEmail = Cookies.get("email");
     const savedPassword = Cookies.get("password");
 
-    if (savedUsername && savedPassword) {
-      setValue("username", savedUsername);
+    if (savedEmail && savedPassword) {
+      setValue("email", savedEmail);
       setValue("password", savedPassword);
     }
   }, [setValue]);
@@ -58,13 +58,13 @@ const Login = () => {
           setOpenModal(true);
         } else {
           if (data?.rememberMe) {
-            Cookies.set("username", data?.username, { expires: 7 });
+            Cookies.set("email", data?.email, { expires: 7 });
             Cookies.set("password", data?.password, { expires: 7 });
           } else {
-            Cookies.remove("username");
+            Cookies.remove("email");
             Cookies.remove("password");
           }
-          navigate("/manage-category");
+          navigate("/manage-users");
         }
       } else if (res?.payload?.response?.data?.status_code === 400) {
         setErrorMessage(res?.payload?.response?.data?.message);
@@ -106,9 +106,9 @@ const Login = () => {
                       id="email"
                       className="bg-white border border-[#dfdfdf] text-[#888888] text-sm rounded-lg focus:ring-[#f1d9ff] focus:border-[#f1d9ff] block w-full py-3 px-3"
                       placeholder="Enter Your User Name"
-                      {...register("username", { required: true })}
+                      {...register("email", { required: true })}
                     />
-                    {errors.username && (
+                    {errors.email && (
                       <small className="text-red-500">
                         User Name is required
                       </small>

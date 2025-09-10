@@ -118,73 +118,10 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
 
             <ul className="mb-6 flex flex-col gap-1.5">
 
-              {/* <!-- Menu Item Calendar --> */}
-              {/* <li>
-                <NavLink
-                  to="/transaction"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('transaction') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <TfiMenuAlt className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <TfiMenuAlt className='text-xl' />
-                      User List
-                    </>
-                  }
-                </NavLink>
-              </li> */}
-
-              {/* <li>
-                <NavLink
-                  to="/manage-zone"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('coaches') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <GiFireZone className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <GiFireZone className='text-xl' />
-                      Manage Zone
-                    </>
-                  }
-                </NavLink>
-              </li> */}
-              {/* Child menu for Coach Sessions */}
-
-
-              {/* <li>
-                <NavLink
-                  to="/manage-parents"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('parents') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <MdFamilyRestroom className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <MdFamilyRestroom className='text-xl' />
-                      Manage User
-                    </>
-                  }
-                </NavLink>
-              </li> */}
-
               <li>
                 <NavLink
-                  to="/manage-category"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-category') &&
+                  to="/manage-users"
+                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-users') &&
                     'bg-graydark dark:bg-meta-4'
                     }`}
                 >
@@ -195,7 +132,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
                     :
                     <>
                       <MdCategory className='text-xl' />
-                      Manage Funda-Mentals
+                      Manage Users
                     </>
                   }
                 </NavLink>
@@ -203,8 +140,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
              
               <li>
                 <NavLink
-                  to="/manage-mood-meter"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-mood-meter') &&
+                  to="/manage-plans"
+                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-plans') &&
                     'bg-graydark dark:bg-meta-4'
                     }`}
                 >
@@ -215,279 +152,11 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
                     :
                     <>
                       <CiShoppingTag className='text-xl' />
-                      Manage Mood Meter
+                      Plan List
                     </>
                   }
                 </NavLink>
               </li>
-
-
-              <li>
-                <NavLink
-                  to="/manage-mood-masters"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-mood-masters') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                      Manage Mood Masters
-                    </>
-                  }
-                </NavLink>
-              </li>
-
-               <li>
-                <NavLink
-                  to="/manage-question"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-question') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                      Manage Question
-                    </>
-                  }
-                </NavLink>
-              </li>
-               <li>
-                <NavLink
-                  to="/manage-answer"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-answer') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                      Manage Answer
-                    </>
-                  }
-                </NavLink>
-              </li>
-
-               <li>
-                <NavLink
-                  to="/manage-blog"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-blog') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                      Manage Blog
-                    </>
-                  }
-                </NavLink>
-              </li>
-
-
-                  <li>
-                <NavLink
-                  to="/manage-mood-equilizer"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('manage-blog') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <CiShoppingTag className='text-xl' />
-                      Manage Mood Equilizer
-                    </>
-                  }
-                </NavLink>
-              </li>
-                
-              {/* {
-                currentUserRole==='SA'&&(
-                  <>
-              <li>
-                <NavLink
-                  to="/manage-roles"
-                  className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('roles') &&
-                    'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <MdAdminPanelSettings className='text-xl' />
-                    </>
-                    :
-                    <>
-                      <MdAdminPanelSettings className='text-xl' />
-                      Manage Roles
-                    </>
-                  }
-                </NavLink>
-              </li>
-                 </>
-                )
-              }
-
-              {
-                currentUserRole === 'SA' && (
-                  <>
-                    <li>
-                      <NavLink
-                        to="/manage-plans"
-                        className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('roles') &&
-                          'bg-graydark dark:bg-meta-4'
-                          }`}
-                      >
-                        {sidebarOpen ?
-                          <>
-                            <MdSubscriptions className='text-xl' />
-                          </>
-                          :
-                          <>
-                            <MdSubscriptions className='text-xl' />
-                            Manage Plans
-                          </>
-                        }
-                      </NavLink>
-                    </li>
-
-                  </>
-                )
-              }
-
-
-              {
-                currentUserRole === 'SA' && (
-                  <>
-                    <li>
-                      <NavLink
-                        to="/manage-level"
-                        className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('roles') &&
-                          'bg-graydark dark:bg-meta-4'
-                          }`}
-                      >
-                        {sidebarOpen ?
-                          <>
-                            <SiLevelsdotfyi className='text-xl' />
-                          </>
-                          :
-                          <>
-                            <SiLevelsdotfyi className='text-xl' />
-                            Manage Level
-                          </>
-                        }
-                      </NavLink>
-                    </li>
-
-                    <li>
-                      <NavLink
-                        to="/manage-topic"
-                        className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('roles') &&
-                          'bg-graydark dark:bg-meta-4'
-                          }`}
-                      >
-                        {sidebarOpen ?
-                          <>
-                            <MdTopic className='text-xl' />
-                          </>
-                          :
-                          <>
-                            <MdTopic className='text-xl' />
-                            Manage Topic
-                          </>
-                        }
-                      </NavLink>
-                    </li>
-
-                    <li>
-                      <NavLink
-                        to="/manage-module"
-                        className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('roles') &&
-                          'bg-graydark dark:bg-meta-4'
-                          }`}
-                      >
-                        {sidebarOpen ?
-                          <>
-                            <RiSoundModuleFill className='text-xl' />
-                          </>
-                          :
-                          <>
-                            <RiSoundModuleFill className='text-xl' />
-                            Manage Module
-                          </>
-                        }
-                      </NavLink>
-                    </li>
-
-                    <li>
-                      <NavLink
-                        to="/payment-method"
-                        className={`group relative flex items-center gap-2 rounded-sm px-4 py-2 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('roles') &&
-                          'bg-graydark dark:bg-meta-4'
-                          }`}
-                      >
-                        {sidebarOpen ?
-                          <>
-                            <MdPayment className='text-xl' />
-                          </>
-                          :
-                          <>
-                            <MdPayment className='text-xl' />
-                            Payment Method
-                          </>
-                        }
-                      </NavLink>
-                    </li>
-
-                  </>
-                )
-              } */}
-
-
-              {/* <li>
-                <NavLink
-                  to="/plan"
-                  className={`group relative flex items-center gap-2 rounded-sm py-2 px-4 ${sidebarOpen ? 'justify-center' : 'justify-start'} font-normal text-sm text-gray-600 duration-300 ease-in-out hover:bg-graydark mb-2 ${pathname.includes('plan') && 'bg-graydark dark:bg-meta-4'
-                    }`}
-                >
-                  {sidebarOpen ?
-                    <>
-                      <PiClipboardTextBold className='text-2xl' />
-                    </>
-                    :
-                    <>
-                      <PiClipboardTextBold className='text-2xl' />
-                      Plans
-                    </>
-                  }
-                </NavLink>
-              </li>  */}
-              {/* <!-- Menu Item Offer Request --> */}
-
-
-
-
-
             </ul>
           </div>
 

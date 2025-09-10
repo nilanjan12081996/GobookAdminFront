@@ -6,25 +6,30 @@ const formDataURL = ['/admin/category/add-category', '/admin/category/change-cat
 api.interceptors.request.use((req) => {
   let userTokenData;
   try {
-    userTokenData = JSON.parse(sessionStorage.getItem('good_mood_admin_token'));
-    // console.log("UserTokenData", userTokenData);
+    userTokenData = JSON.parse(sessionStorage.getItem('go_book_admin_token'));
+    console.log("UserTokenData", userTokenData);
   } catch (error) {
     userTokenData = null;
   }
   let token = userTokenData && userTokenData.token ? userTokenData.token : null;
+  console.log(token,"token")
   // console.log("Req: ", req.url);
   req.headers['Content-Type'] = 'application/json';
   // if (formDataURL.includes(req.url)) {
   //   req.headers['Content-Type'] = 'multipart/form-data';
   // }
   if (formDataURL.some(url => req.url.startsWith(url))) {
-    req.headers['Content-Type'] = 'multipart/form-data';
-  }
-  if (token) {
-    req.headers.Authorization = `Bearer ${token}`;
-  }
+  req.headers['Content-Type'] = 'multipart/form-data';
+} else {
+  req.headers['Content-Type'] = 'application/json';
+}
+
   if (domain) {
     req.headers['Domain'] = domain;
+  }
+  req.headers['x-api-key'] = import.meta.env.VITE_API_KEY;
+  if(token){
+    req.headers.Authorization = `Bearer ${token}`
   }
   return req;
 });
@@ -33,7 +38,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && [401, 403].includes(error.response.status)) {
-      sessionStorage.removeItem('good_mood_admin_token');
+      sessionStorage.removeItem('go_book_admin_token');
     }
     return Promise.reject(error);
   }

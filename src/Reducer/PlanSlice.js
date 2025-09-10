@@ -5,7 +5,7 @@ export const planList = createAsyncThunk(
     'planList',
     async (_, { rejectWithValue }) => {
         try {
-            const response = await api.get(`/admin/plan/get-plans`);
+            const response = await api.get(`/api/plan/list`);
             if (response?.data?.status_code === 200) {
                 return response?.data;
             } else {
