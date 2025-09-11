@@ -57,6 +57,9 @@ import EconomicIcon from "../imagesource/Economic_icon.png";
 
 import visaIcon from "../imagesource/visa_icon.png";
 
+import goBookLogo from '../gobookimages/logo_admin.webp';
+import loginImage from '../gobookimages/login_image.png'
+import myAvtar from '../gobookimages/my-avtar.png'
 export {
   visaIcon,
   EconomicIcon,
@@ -99,4 +102,7 @@ export {
   developerAI,
   qualityAnalystAI,
   shirt,
+  goBookLogo,
+  loginImage,
+  myAvtar
 };

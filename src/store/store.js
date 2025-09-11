@@ -37,6 +37,7 @@ import QuestionSlice from '../Reducer/QuestionSlice'
 import AnswerSlice from '../Reducer/AnswerSlice'
 import BlogSlice from '../Reducer/BlogSlice'
 import EquilizerSlice from '../Reducer/EquilizerSlice'
+import CompanySlice from '../Reducer/CompanySlice'
 
 const store = configureStore({
   reducer: {
@@ -78,6 +79,7 @@ const store = configureStore({
     answers: AnswerSlice,
     blog:BlogSlice,
     equilize:EquilizerSlice,
+    company:CompanySlice,
   },
   devTools: import.meta.env.DEV,
 });

@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 // import Logo from '../images/logo/logo.svg';
 // import SidebarLinkGroup from './SidebarLinkGroup';
 import SidebarLinkGroup from "../layout/SidebarLinkGroup";
-import { logo, smallLogo } from '../../assets/images/images';
+import { goBookLogo, logo, smallLogo } from '../../assets/images/images';
 
 import { AiFillSetting, AiFillTag, AiFillTags, AiOutlineDashboard, AiOutlineLogout, AiOutlineNotification, AiOutlineUser, BiLineChart, BiLineChartDown, BsPersonWorkspace, BsViewStacked, FiHome, MdManageAccounts, MdOutlineShoppingCartCheckout, MdSpaceDashboard, MdViewStream, PiClipboardTextBold, RiCoupon2Fill, RiCouponLine, RxDashboard, TfiMenuAlt } from "../../assets/icons/index";
 import { FaCircle, FaFirstOrderAlt } from 'react-icons/fa';
@@ -90,17 +90,17 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
       {/* <!-- SIDEBAR HEADER --> */}
       <div className="flex items-center justify-between gap-2 px-4 py-5 lg:py-[23px]">
         <NavLink className="text-center w-full" to="/manage-zone">
-   
+
           {sidebarOpen ?
             <>
               <div className="text-center mb-8">
-                <img src={smallLogo} alt="smallLogo" className="inline-block w-6/12" />
+                <img src={goBookLogo} alt="smallLogo" className="inline-block w-12/12" />
               </div>
             </>
             :
             <>
               <div className="text-center mb-8">
-                <img src={logo} alt="logo" className="inline-block w-7/12" />
+                <img src={goBookLogo} alt="logo" className="inline-block w-7/12" />
               </div>
             </>
           }
@@ -137,7 +137,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
                   }
                 </NavLink>
               </li>
-             
+
               <li>
                 <NavLink
                   to="/manage-plans"

@@ -18,6 +18,7 @@ import { AgGridReact } from "ag-grid-react";
 import EditModal from "./EditModal";
 import AddDetailsModal from "./AddDetailsModal";
 import ShowPlanDetailsModal from "./ShowPlanDetailsModal";
+import ListLoader from "../../ui/layout/loader/ListLoader";
 const Plan = () => {
   const dispatch = useDispatch();
   const nevigate = useNavigate();
@@ -26,7 +27,7 @@ const Plan = () => {
   const [editId, setEditId] = useState();
   const [openDetailsModal, setOpenDetailsModal] = useState(false);
 
-  const { planListData } = useSelector((state) => state?.plan);
+  const { planListData, loading } = useSelector((state) => state?.plan);
   console.log("planListData", planListData);
 
   useEffect(() => {
@@ -288,18 +289,71 @@ const Plan = () => {
                         );
                       })} 
                   </div> */}
-
-                  <div className="ag-theme-alpine" style={{ width: "100%" }}>
-                    <AgGridReact
-                      rowData={planListData?.results || []}
-                      columnDefs={columnDefs}
-                      defaultColDef={defaultColDef}
-                      gridOptions={gridOptions}
-                      animateRows={true}
-                      rowSelection="single"
-                      suppressMenuHide={true}
-                    />
-                  </div>
+                  {loading ? (
+                    <div className="flex justify-center mt-20 h-screen">
+                      <ListLoader />
+                    </div>
+                  ) : (
+                    <div className="ag-theme-alpine" style={{ width: "100%" }}>
+                      <AgGridReact
+                        rowData={planListData?.data || []}
+                        columnDefs={[
+                          {
+                            headerName: "Plan Name",
+                            field: "plan_name",
+                            flex: 1,
+                            minWidth: 200,
+                          },
+                          {
+                            headerName: "Plan Access",
+                            field: "PlanAccess",
+                            flex: 1,
+                            valueGetter: (params) =>
+                              params.data?.PlanAccess?.map((a) => a.plan_access_name).join(", "),
+                          },
+                          {
+                            headerName: "Description",
+                            field: "PlanAccess",
+                            flex: 2,
+                            valueGetter: (params) =>
+                              params.data?.PlanAccess?.map((a) => a.plan_access_description).join(", "),
+                          },
+                          {
+                            headerName: "Price",
+                            field: "Price",
+                            flex: 1,
+                            valueGetter: (params) =>
+                              params.data?.Price?.map((p) => `${p.price}`).join(" / "),
+                          },
+                          {
+                            headerName: "Actions",
+                            field: "actions",
+                            width: 150,
+                            cellRenderer: (props) => (
+                              <button
+                                onClick={() => handleEdit(props.data.id)}
+                                className="bg-black hover:bg-blue-600 text-white px-4 py-1 rounded-md text-sm font-medium transition-colors"
+                              >
+                                Edit
+                              </button>
+                            ),
+                          },
+                        ]}
+                        defaultColDef={{
+                          sortable: true,
+                          filter: true,
+                          resizable: true,
+                        }}
+                        gridOptions={{
+                          domLayout: "autoHeight",
+                          rowHeight: 60,
+                        }}
+                        animateRows={true}
+                        rowSelection="single"
+                        suppressMenuHide={true}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

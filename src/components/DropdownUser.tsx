@@ -1,22 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BiSolidUser, BiSolidContact, AiFillSetting, AiOutlineLogout } from "../assets/icons/index";
+import { viewProfile } from "../Reducer/ProfileSlice";
 
-import UserOne from '../assets/imagesource/user/user-01.png';
+// import UserOne from '../assets/imagesource/user/user-01.png';
 import { useDispatch } from 'react-redux';
 import { logout } from '../Reducer/AuthSlice';
 import { Base64 } from 'js-base64';
-import { viewProfile } from '../Reducer/ProfileSlice';
 import { useSelector } from 'react-redux';
+import { myAvtar } from '../assets/images/images';
 
 const DropdownUser = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch()
 
-  const { profileDetail } = useSelector((state) => state.profile);
+  const { profileDetail } = useSelector((state) => state?.profile);
+
+  useEffect(() => {
+    dispatch(viewProfile())
+  }, (dispatch))
 
   const trigger = useRef<any>(null);
   const dropdown = useRef<any>(null);
+
+  // console.log(profileDetail)
 
   // close on click outside
   useEffect(() => {
@@ -44,7 +52,7 @@ const DropdownUser = () => {
     return () => document.removeEventListener('keydown', keyHandler);
   });
 
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
   const handleLogout = () => {
     dispatch(logout())
     navigate("/");
@@ -71,14 +79,22 @@ const DropdownUser = () => {
             User Name
           </span>
           <span className="block text-xs text-gray-400">
-            {/* {parseUserName?.user_type} */}
-            Admin
+            {profileDetail?.data?.username}
           </span>
         </span>
 
-        <span className="h-8 w-8 rounded-full">
-          {/* <img src={profileDetail?.data?.avatar ? profileDetail?.data?.avatar : UserOne} alt="User" /> */}
+        <span className="h-8 w-8 rounded-full overflow-hidden">
+          <img
+            src={
+              profileDetail?.data?.avatar
+                ? profileDetail.data.avatar
+                : myAvtar
+            }
+            alt="User"
+            className="w-full h-full object-cover"
+          />
         </span>
+
 
         <svg
           className={`hidden fill-current sm:block ${dropdownOpen ? 'rotate-180' : ''

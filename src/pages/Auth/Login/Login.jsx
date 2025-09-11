@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { LoginImg, logo } from "../../../assets/images/images";
+import { goBookLogo, loginImage, LoginImg, logo } from "../../../assets/images/images";
 import { FcGoogle } from "react-icons/fc";
 import { useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
@@ -81,10 +81,10 @@ const Login = () => {
     <div className="my-0 lg:my-0 mx-4 lg:mx-0 flex justify-center items-center wrapper_bg_area">
       <div className="w-full my-0 mx-auto">
         <div className="flex h-screen">
-          <div className="w-6/12 flex justify-center items-center">
-            <div className="w-7/12">
-              <div className="text-center mb-10">
-                <img src={logo} alt="logo" className="inline-block w-7/12" />
+          <div className="w-full sm:w-6/12 flex justify-center items-center">
+            <div className="w-10/12 sm:w-7/12">
+              <div className="text-center mb-5">
+                <img src={goBookLogo} alt="logo" className="inline-block w-4/12" />
               </div>
               <h1 className="text-center font-medium text-[25px] leading-[45px] text-black pb-12">
                 Sign In to Your Account
@@ -202,8 +202,8 @@ const Login = () => {
             </div>
           </div>
           <div
-            className="w-6/12 bg-cover"
-            style={{ backgroundImage: `url("${LoginImg}")` }}
+            className="hidden sm:block w-6/12 bg-left bg-center-y bg-no-repeat bg-cover "
+            style={{ backgroundImage: `url("${loginImage}")` }}
           >
             &nbsp;
           </div>

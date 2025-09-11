@@ -36,6 +36,7 @@ import ManageBlogs from '../pages/Blogs/ManageBlogs.jsx';
 import ManageEquilizer from '../pages/Equilizer/ManageEquilizer.jsx';
 
 import ManageUsers from '../pages/ManageUsers/ManageUsers.jsx';
+import MyProfile from '../pages/MyProfile/MyProfile.jsx';
 
 
 const allRoutes = [
@@ -330,6 +331,16 @@ const allRoutes = [
     ],
   },
 
+  {
+    path: '/profile',
+    element: <InsideLayout />,
+    children: [
+      {
+        index: true,
+        element: <MyProfile />,
+      },
+    ],
+  },
 
   {
     path: '*',
