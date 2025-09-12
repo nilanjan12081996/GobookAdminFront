@@ -74,6 +74,12 @@ const Login = () => {
             ? res?.payload?.response?.data?.data?.[0]?.message
             : res?.payload?.response?.data?.message
         );
+      }else if (res?.payload?.status === 401){
+         setErrorMessage(
+          res?.payload?.response?.data?.data?.[0]?.message
+            ? res?.payload?.response?.data?.data?.[0]?.message
+            : res?.payload?.response?.data?.message
+        );
       }
     });
   };

@@ -291,7 +291,7 @@ const Plan = () => {
                   </div> */}
                   {loading ? (
                     <div className="flex justify-center mt-20 h-screen">
-                      <ListLoader />
+                      {/* <ListLoader /> */}
                     </div>
                   ) : (
                     <div className="ag-theme-alpine" style={{ width: "100%" }}>
@@ -324,20 +324,7 @@ const Plan = () => {
                             flex: 1,
                             valueGetter: (params) =>
                               params.data?.Price?.map((p) => `${p.price}`).join(" / "),
-                          },
-                          {
-                            headerName: "Actions",
-                            field: "actions",
-                            width: 150,
-                            cellRenderer: (props) => (
-                              <button
-                                onClick={() => handleEdit(props.data.id)}
-                                className="bg-black hover:bg-blue-600 text-white px-4 py-1 rounded-md text-sm font-medium transition-colors"
-                              >
-                                Edit
-                              </button>
-                            ),
-                          },
+                          }
                         ]}
                         defaultColDef={{
                           sortable: true,
